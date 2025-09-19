@@ -7,6 +7,8 @@ use App\Models\User;
 use App\Models\Student;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Traits\HasRoles;
+
 
 class StudentSeeder extends Seeder
 {
@@ -20,7 +22,6 @@ class StudentSeeder extends Seeder
 
         // Truncate related tables
         Student::truncate();
-        User::truncate();
 
         // Enable foreign key checks again
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');

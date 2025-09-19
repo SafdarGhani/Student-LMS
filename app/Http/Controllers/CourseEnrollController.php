@@ -12,10 +12,28 @@ class CourseEnrollController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $enrolls = CourseEnroll::with(['student', 'student.user', 'course'])->get(); // relations ke sath
-        return view('course-enroll.index', compact('enrolls'));
+       // $enrolls = CourseEnroll::with(['student', 'student.user', 'course'])->paginate(5); // with relations
+       // return view('course-enroll.index', compact('enrolls'));
+
+        $query = CourseEnroll::with(['student', 'student.user', 'course']);
+
+    if ($request->filled('search')) {
+        $query->whereHas('student.user', function ($q) use ($request) {
+            $q->where('name', 'like', '%' . $request->search . '%')
+              ->orWhere('email', 'like', '%' . $request->search . '%');
+        });
+    }
+
+    if ($request->filled('course_id')) {
+        $query->where('course_id', $request->course_id);
+    }
+
+    $enrolls = $query->paginate(5)->appends($request->all());
+    $courses = Course::all();
+
+    return view('course-enroll.index', compact('enrolls', 'courses'));
     }
 
     /**

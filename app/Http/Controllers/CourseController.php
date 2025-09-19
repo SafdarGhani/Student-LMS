@@ -12,7 +12,7 @@ class CourseController extends Controller
      */
     public function index()
     {
-        $courses = Course::get();
+        $courses = Course::withCount('enrollments')->paginate(3);
         return view('courses.index', compact('courses'));
     }
 
@@ -72,7 +72,14 @@ class CourseController extends Controller
     public function update(Request $request, string $id)
     {   
 
-         $course = Course::findOrFail($id);
+        $request->validate([
+            'name'        => 'required|string|max:255',
+            'description' => 'required|string|max:1000',
+            'max_seats'   => 'required|integer|min:1',
+        ]);
+
+
+        $course = Course::findOrFail($id);
         $course->update([
             'name' => $request->name,
             'description' => $request->description,
