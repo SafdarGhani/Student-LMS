@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use \Hash;
 use Illuminate\Validation\Rule;
-
+use Spatie\Permission\Traits\HasRoles;
 
 
 class StudentController extends Controller
@@ -15,8 +15,9 @@ class StudentController extends Controller
     
     public function index()
     {
-        // $students = Student::get();
-        $students = Student::with('user')->get();
+        // $students = Student::with('user')->get();
+        //With Paginate
+        $students = Student::with('user')->paginate(5);
         return view('students.index', compact('students'));
     }
 
@@ -26,25 +27,35 @@ class StudentController extends Controller
         return view('students.create');
     }
 
-    public function store(Request $request)
-    {
+   public function store(Request $request)
+    
+   {
+    // Validate inputs
+    $request->validate([
+        'name'        => 'required|string|max:255',
+        'email'       => 'required|email|unique:users,email',
+        'password'    => 'required|string|min:6|confirmed', // confirmed = needs password_confirmation
+        'roll_number' => 'required|string|unique:students,roll_number',
+    ]);
 
-       //User create
-       $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-       ]);
+    // Create User
+    $user = User::create([
+        'name'     => $request->name,
+        'email'    => $request->email,
+        'password' => Hash::make($request->password),
+    ]);
 
-       //Student create
-    Student::create([
+    // Create Student
+    $student = Student::create([
         'user_id'     => $user->id,
         'roll_number' => $request->roll_number,
     ]);
 
-    return redirect()->route('students.index')->with('success', 'Student added successfully!');
+    // Assign student role
+    $user->assignRole('student');
 
-    }
+    return redirect()->route('students.index')->with('success', 'Student added successfully!');
+}
 
     /**
      * Display the specified resource.

@@ -1,11 +1,13 @@
 <?php
-
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\StudentController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\CourseController;
-use App\Http\Controllers\CourseEnrollController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StudentController;
 use App\Http\Controllers\NonAdminController;
+use App\Http\Controllers\CourseEnrollController;
+use App\Http\Controllers\RolePermissionController;
 
 
 Route::get('/', function () {
@@ -43,3 +45,13 @@ Route::resource('courses', CourseController::class);
 
 // course-enroll
 Route::resource('course-enroll', CourseEnrollController::class);
+
+//Users
+Route::resource('users', UserController::class);
+
+// Roles
+Route::resource('roles', RoleController::class);
+
+// assing permission to roles
+Route::get('roles/{role}/permissions', [RolePermissionController::class, 'edit'])->name('roles.permissions.edit');
+Route::post('roles/{role}/permissions', [RolePermissionController::class, 'update'])->name('roles.permissions.update');

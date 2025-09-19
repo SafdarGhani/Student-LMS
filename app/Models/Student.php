@@ -2,9 +2,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-
+use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Database\Eloquent\Factories\HasFactory; 
 class Student extends Model
-{
+{   
+    use HasFactory, HasRoles;
     protected $fillable = ['user_id', 'roll_number'];
 
     public function user()

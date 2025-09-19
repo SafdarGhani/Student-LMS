@@ -4,6 +4,18 @@
 <div class="container mt-4">
     <h3 class="mb-3">Update Student</h3>
 
+    {{-- Global Validation Errors --}}
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <strong>Oops! Something went wrong.</strong>
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form action="{{ route('students.update', $student->id) }}" method="POST" class="card p-4 shadow-sm">
         @csrf
         @method('PUT')
@@ -14,9 +26,12 @@
             <input type="text" 
                    name="name" 
                    id="name" 
-                   class="form-control" 
+                   class="form-control @error('name') is-invalid @enderror" 
                    value="{{ old('name', $student->user->name) }}" 
                    placeholder="Update name" required>
+            @error('name')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
         </div>
 
         <!-- Email -->
@@ -25,9 +40,12 @@
             <input type="email" 
                    name="email" 
                    id="email" 
-                   class="form-control" 
+                   class="form-control @error('email') is-invalid @enderror" 
                    value="{{ old('email', $student->user->email) }}" 
                    placeholder="Update email" required>
+            @error('email')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
         </div>
 
         <!-- Password (leave blank if not changing) -->
@@ -36,8 +54,11 @@
             <input type="password" 
                    name="password" 
                    id="password" 
-                   class="form-control" 
+                   class="form-control @error('password') is-invalid @enderror" 
                    placeholder="Enter new password">
+            @error('password')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
         </div>
 
         <!-- Roll Number -->
@@ -46,9 +67,12 @@
             <input type="text" 
                    name="roll_number" 
                    id="roll_number" 
-                   class="form-control" 
+                   class="form-control @error('roll_number') is-invalid @enderror" 
                    value="{{ old('roll_number', $student->roll_number) }}" 
                    placeholder="Update roll number" required>
+            @error('roll_number')
+                <div class="invalid-feedback">{{ $message }}</div>
+            @enderror
         </div>
 
         <!-- Submit Button -->

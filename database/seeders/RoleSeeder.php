@@ -16,18 +16,40 @@ class RoleSeeder extends Seeder
         // cache reset (important step)
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
+        Permission::query()->delete();
+
         // Permissions
+        Permission::create(['name' => 'create user']);
+        Permission::create(['name' => 'view user']);
+        Permission::create(['name' => 'delete user']);
+        Permission::create(['name' => 'edit user']);
+        
+        Permission::create(['name' => 'create role']);
+        Permission::create(['name' => 'view role']);
+        Permission::create(['name' => 'delete role']);
+        Permission::create(['name' => 'edit role']);
+        
         Permission::create(['name' => 'create course']);
         Permission::create(['name' => 'view course']);
-        Permission::create(['name' => 'enroll course']);
+        Permission::create(['name' => 'delete course']);
+        Permission::create(['name' => 'edit course']);
+
+        Permission::create(['name' => 'create student']);
+        Permission::create(['name' => 'view student']);
+        Permission::create(['name' => 'delete student']);
+        Permission::create(['name' => 'edit student']);
+
+        Permission::create(['name' => 'create course enroll']);
+        Permission::create(['name' => 'view course enroll']);
+        Permission::create(['name' => 'delete course enroll']);
+        Permission::create(['name' => 'edit course enroll']);
 
 
-        // roles
+
+        // // roles
         $adminRole = Role::create(['name' => 'admin']);
+        $adminRole->givePermissionTo(Permission::all());
         $studentRole = Role::create(['name' => 'student']);
 
-        // assign permissions to role
-        $adminRole->givePermissionTo(['create course', 'view course']);
-        $studentRole->givePermissionTo(['view course', 'enroll course']);
     }
 }
